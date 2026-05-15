@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ecf4f3">
+    <title>DocCare - Premium Appointments</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Phosphor Icons - lightweight and beautiful) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Navigation Sidebar / Bottom Bar -->
+        <nav id="main-nav" class="glass-effect">
+            <div class="nav-brand hide-on-mobile hide-on-watch">
+                <i class="ph-fill ph-stethoscope indicator-color"></i>
+                <span>DocCare</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="home">
+                    <i class="ph ph-house"></i>
+                    <span class="hide-on-watch">Dashboard</span>
+                </li>
+                <li class="nav-item" data-target="book">
+                    <i class="ph ph-calendar-plus"></i>
+                    <span class="hide-on-watch">Book</span>
+                </li>
+                <li class="nav-item" data-target="reminders">
+                    <i class="ph ph-bell"></i>
+                    <span class="hide-on-watch">Reminders</span>
+                </li>
+                <li class="nav-item hide-on-watch" data-target="guide">
+                    <i class="ph ph-info"></i>
+                    <span class="hide-on-watch">Guide</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Loader -->
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Home / Dashboard View -->
+            <section id="view-home" class="view active">
+                <header class="view-header">
+                    <div>
+                        <h1 class="greeting">Good Morning, 👋</h1>
+                        <p class="subtitle">Find your specialist today</p>
+                    </div>
+                </header>
+                <div class="view-body">
+                    <div class="card premium-card">
+                        <div class="card-content">
+                            <h3>Upcoming Appointment</h3>
+                            <p class="text-muted text-sm">No upcoming appointments</p>
+                            <button class="btn btn-primary mt-3" onclick="app.navigate('book')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book a Doctor View -->
+            <section id="view-book" class="view hidden">
+                <header class="view-header">
+                    <h1>Book Appointment</h1>
+                </header>
+                <div class="view-body" id="booking-flow">
+                    <!-- Dynamic Booking Content will go here -->
+                </div>
+            </section>
+
+            <!-- Reminders View -->
+            <section id="view-reminders" class="view hidden">
+                <header class="view-header">
+                    <h1>Reminders</h1>
+                </header>
+                <div class="view-body" id="reminders-list">
+                     <!-- Dynamic Reminders Content will go here -->
+                     <div class="empty-state">
+                        <i class="ph ph-bell-slash text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-2">No active reminders</p>
+                     </div>
+                </div>
+            </section>
+
+            <!-- Guide View -->
+            <section id="view-guide" class="view hidden">
+                <header class="view-header">
+                    <h1>How to Book</h1>
+                </header>
+                <div class="view-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot">1</div>
+                            <div class="timeline-content">
+                                <h3>Select a Specialist</h3>
+                                <p class="text-muted text-sm">Browse our list of verified doctors and choose the one that fits your needs.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">2</div>
+                            <div class="timeline-content">
+                                <h3>Choose Date & Time</h3>
+                                <p class="text-muted text-sm">Pick an available slot from the doctor's calendar.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">3</div>
+                            <div class="timeline-content">
+                                <h3>Confirm Booking</h3>
+                                <p class="text-muted text-sm">Review your details and hit confirm. You'll get a reminder before the appointment.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4" onclick="app.navigate('book')">Let's Get Started</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Notification Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
